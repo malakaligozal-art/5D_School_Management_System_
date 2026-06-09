@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة مدرسة 5D الإلكترونية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <meta
+    property="og:title"
+    content="نظام ادارة مدرسة 5D الإلكترونية الثانوية"
+    />
+
+    <meta
+    property="og:description"
+    content="*موقع ويب يساعدك تدير مدرستك بسهوله, من اعداد الطالبة: *ملك علي مصطفى السيد غزل* , قسم: حاسب آلي , تحت اشراف: باش مهندس *احمد الاتربي"
+    />
+
+    <meta property="og:image" content="img/5D.jpeg" />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" type="img/5D.jpeg" href="">
+
+</head>
+    <body>
+    
+    <!-- شاشة التحميل -->
+    <div id="loaderScreen">
+        <div class="loader-bg"></div>
+        <div class="loader-content">
+            <div class="loader-logo-ring">
+                <svg class="ring-svg" viewBox="0 0 200 200">
+                    <circle class="ring-track" cx="100" cy="100" r="90"/>
+                    <circle class="ring-fill"  cx="100" cy="100" r="90"/>
+                </svg>
+                <div class="loader-icon-center"><i class="fas fa-graduation-cap"></i></div>
+            </div>
+            <div class="loader-particles"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <h1 class="loader-title">مدرسة 5D الإلكترونية</h1>
+            <p class="loader-sub">مرحباً بكم في نظام الإدارة المتكامل</p>
+            <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+        </div>
+    </div>
+    
+    <!-- الشريط الجانبي -->
+    <div id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <img src="1000113661.jpg" alt="Logo" class="sidebar-logo" onerror="this.style.display='none'">
+            <h2>مدرسة 5D</h2>
+            <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-item" onclick="switchMainTab('home');closeSidebar()"><i class="fas fa-home"></i><span>الرئيسية</span></div>
+            <div class="sidebar-item" onclick="switchMainTab('students');closeSidebar()"><i class="fas fa-user-graduate"></i><span>إدارة الطلاب</span></div>
+            <div class="sidebar-item" onclick="switchMainTab('teachers');closeSidebar()"><i class="fas fa-chalkboard-teacher"></i><span>إدارة المعلمين</span></div>
+            <div class="sidebar-item" onclick="switchMainTab('reports');closeSidebar()"><i class="fas fa-calendar-alt"></i><span>جدول البيانات الشهري</span></div>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-reset-btn" onclick="showResetModal();closeSidebar()"><i class="fas fa-trash-alt"></i> حذف كافة البيانات</button>
+        </div>
+    </aside>
+    
+    <!-- مودال تأكيد إعادة الضبط -->
+    <div id="resetConfirmModal" class="modal-overlay">
+        <div class="modal-content small-modal">
+            <h3><i class="fas fa-exclamation-triangle" style="color:var(--red)"></i> تأكيد إعادة الضبط</h3>
+            <p>هل أنت متأكد من حذف كافة البيانات؟ لا يمكن التراجع عن هذا الفعل.</p>
+            <div class="modal-btns">
+                <button class="btn-cancel" onclick="closeResetModal()">إلغاء</button>
+                <button class="btn-confirm-red" onclick="executeReset()">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الهيدر -->
+    <header class="main-header">
+        <div class="header-left">
+            <button class="icon-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="ابحث عن طالب أو معلم..." oninput="handleGlobalSearch()">
+            </div>
+        </div>
+        <div class="header-right">
+            <img src="1000113661.jpg" alt="Logo" class="logo" onerror="this.style.display='none'">
+        </div>
+    </header>
+    
+    <!-- التبويبات الرئيسية -->
+    <nav class="main-tabs">
+        <div class="tab-item active" onclick="switchMainTab('home')"     data-tab="home"><i class="fas fa-home"></i><span class="tab-text"> الرئيسية</span></div>
+        <div class="tab-item"        onclick="switchMainTab('students')" data-tab="students"><i class="fas fa-user-graduate"></i><span class="tab-text"> الطلاب</span></div>
+        <div class="tab-item"        onclick="switchMainTab('teachers')" data-tab="teachers"><i class="fas fa-chalkboard-teacher"></i><span class="tab-text"> المعلمين</span></div>
+        <div class="tab-item"        onclick="switchMainTab('reports')"  data-tab="reports"><i class="fas fa-calendar-alt"></i><span class="tab-text"> الشهري</span></div>
+    </nav>
+    
+    <main class="main-content">
+    
+        <!-- الرئيسية -->
+        <section id="page-home" class="page-section active">
+            <div id="updates-view">
+                <div class="dashboard-stats" id="dashboardStats"></div>
+                <h2 class="section-title" style="margin-top:20px;"><i class="fas fa-bolt"></i> أحدث التحديثات</h2>
+                <div id="updatesList" class="updates-grid"></div>
+            </div>
+            <div id="search-view" style="display:none;">
+                <h2 class="section-title"><i class="fas fa-search"></i> نتائج البحث الشاملة</h2>
+                <div id="searchResultContainer"></div>
+            </div>
+        </section>
+    
+        <!-- إدارة الطلاب -->
+        <section id="page-students" class="page-section">
+            <div class="grade-selector">
+                <button class="grade-pill active" onclick="changeGrade(1)">الأول</button>
+                <button class="grade-pill"        onclick="changeGrade(2)">الثاني</button>
+                <button class="grade-pill"        onclick="changeGrade(3)">الثالث</button>
+            </div>
+            <div class="sub-pill-container">
+                <button id="btn-s-reg"  class="sub-pill" onclick="toggleStudentSubTab('reg')"><i class="fas fa-user-plus"></i> تسجيل</button>
+                <button id="btn-s-data" class="sub-pill" onclick="toggleStudentSubTab('data')"><i class="fas fa-chart-bar"></i> بيانات</button>
+                <button id="btn-s-fees" class="sub-pill" onclick="toggleStudentSubTab('fees')"><i class="fas fa-coins"></i> مصاريف</button>
+            </div>
+            <div id="student-content-area">
+                <div id="honor-roll-view">
+                    <h3 class="gold-text center"><i class="fas fa-trophy"></i> لوحة أوائل الطلاب</h3>
+                    <div class="table-card">
+                        <table><thead><tr><th>المركز</th><th>الاسم</th><th>النسبة</th></tr></thead>
+                        <tbody id="honorBody"></tbody></table>
+                    </div>
+                </div>
+                <div id="students-table-view" style="display:none;">
+                    <div class="input-area" id="student-input-div" style="display:none;">
+                        <input type="text" id="newStudentName" placeholder="اكتب اسم الطالب ثم اضغط Enter..." onkeypress="handleStudentEnter(event)">
+                    </div>
+                    <div id="student-archive-btns" style="display:none;text-align:center;margin-bottom:15px;gap:10px;flex-wrap:wrap;justify-content:center;">
+                        <button class="archive-send-btn" id="arch-data-btn" onclick="sendToArchive('studentData')" style="display:none;"><i class="fas fa-archive"></i> إرسال للأرشيف</button>
+                        <button class="archive-send-btn" id="arch-fees-btn" onclick="sendToArchive('studentFees')" style="display:none;"><i class="fas fa-archive"></i> إرسال المصاريف للأرشيف</button>
+                        <button class="export-excel-btn" id="export-students-btn" onclick="exportStudentsToExcel()" style="display:none;"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    </div>
+                    <div class="table-card">
+                        <table><thead id="s-table-head"></thead><tbody id="s-table-body"></tbody></table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- إدارة المعلمين -->
+        <section id="page-teachers" class="page-section">
+            <div class="sub-pill-container">
+                <button id="btn-t-reg"  class="sub-pill" onclick="toggleTeacherSubTab('reg')"><i class="fas fa-user-plus"></i> تسجيل المعلمين</button>
+                <button id="btn-t-data" class="sub-pill" onclick="toggleTeacherSubTab('data')"><i class="fas fa-hand-holding-usd"></i> بيانات الرواتب</button>
+            </div>
+            <div id="teachers-table-view">
+                <div class="input-area" id="teacher-input-div" style="display:none;">
+                    <input type="text" id="newTeacherName" placeholder="اكتب اسم المعلم ثم اضغط Enter..." onkeypress="handleTeacherEnter(event)">
+                </div>
+                <div id="teacher-archive-btns" style="display:none;text-align:center;margin-bottom:15px;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="archive-send-btn" onclick="sendToArchive('teacherData')"><i class="fas fa-archive"></i> إرسال للأرشيف</button>
+                    <button class="export-excel-btn" onclick="exportTeachersToExcel()"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                </div>
+                <div class="table-card">
+                    <table><thead id="t-table-head"></thead><tbody id="t-table-body"></tbody></table>
+                </div>
+            </div>
+        </section>
+    
+        <!-- جدول الأرشيف الشهري -->
+        <section id="page-reports" class="page-section">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> جدول البيانات الشهري</h2>
+            <div class="months-grid" id="monthsGrid"></div>
+            <div id="monthDetailView" style="display:none;">
+                <div class="month-detail-header">
+                    <button class="back-btn" onclick="closeMonthDetail()"><i class="fas fa-arrow-right"></i> رجوع</button>
+                    <h3 id="monthDetailTitle" class="gold-text"></h3>
+                    <button class="export-excel-btn" onclick="exportMonthToExcel()" style="margin-right:auto;"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                </div>
+                <div class="sub-pill-container">
+                    <button class="sub-pill active" onclick="showMonthSection('g1')"       id="mb-g1">الأول</button>
+                    <button class="sub-pill"         onclick="showMonthSection('g2')"       id="mb-g2">الثاني</button>
+                    <button class="sub-pill"         onclick="showMonthSection('g3')"       id="mb-g3">الثالث</button>
+                    <button class="sub-pill"         onclick="showMonthSection('teachers')" id="mb-teachers">المعلمين</button>
+                </div>
+                <div id="monthSectionContent"></div>
+            </div>
+        </section>
+    
+    </main>
+    
+    <!-- الفوتر -->
+    <footer class="main-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <i class="fas fa-graduation-cap footer-brand-icon"></i>
+                <span>مدرسة 5D الإلكترونية</span>
+            </div>
+            <p class="footer-tagline">نظام إدارة متكامل للتعليم الإلكتروني</p>
+            <div class="footer-divider"></div>
+            <p class="footer-label">للمزيد من المواقع تواصل معنا</p>
+            <div class="footer-contacts">
+                <a href="tel:01098228216" class="footer-contact-btn call-btn">
+                    <div class="contact-icon-wrap"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-info"><span class="contact-type">اتصال</span><span class="contact-val">01098228216</span></div>
+                </a>
+                <a href="https://wa.me/201098228216" target="_blank" class="footer-contact-btn whatsapp-btn">
+                    <div class="contact-icon-wrap"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-info"><span class="contact-type">واتساب</span><span class="contact-val">01098228216</span></div>
+                </a>
+                <a href="https://www.instagram.com/malak_techdesign?igsh=MW9kYXd5bTE3MXpzZw==" target="_blank" class="footer-contact-btn insta-btn">
+                    <div class="contact-icon-wrap"><i class="fab fa-instagram"></i></div>
+                    <div class="contact-info"><span class="contact-type">انستغرام</span><span class="contact-val">malak_techdesign</span></div>
+                </a>
+            </div>
+            <p class="footer-copy">© 2025 مدرسة 5D الإلكترونية — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+    
+    <!-- المودال الموحد -->
+    <div id="masterModal" class="modal-overlay">
+        <div class="modal-content large-modal">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-dynamic-content"></div>
+            <div class="modal-footer">
+                <button class="save-master-btn" onclick="saveActiveData()"><i class="fas fa-save"></i> حفظ كافة التعديلات</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مودال الأرشفة -->
+    <div id="archiveModal" class="modal-overlay">
+        <div class="modal-content small-modal">
+            <h3><i class="fas fa-archive" style="color:var(--gold)"></i> إرسال إلى الأرشيف</h3>
+            <p>اختر الشهر الذي تريد حفظ البيانات فيه:</p>
+            <select id="archiveMonthSelect" style="width:100%;padding:12px;background:#1a1a22;border:1px solid var(--gold);color:#fff;border-radius:8px;margin:10px 0;font-family:'Cairo',sans-serif;font-size:1rem;"></select>
+            <div class="modal-btns" style="margin-top:15px;">
+                <button class="btn-cancel" onclick="closeArchiveModal()">إلغاء</button>
+                <button class="btn-confirm-gold" onclick="confirmArchive()">حفظ في الأرشيف</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+    </body>
+    </html>
